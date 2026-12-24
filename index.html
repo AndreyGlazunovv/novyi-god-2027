@@ -16,9 +16,9 @@ let buf;
 try{
   let got=0;const parts=[];
   for(const f of ['data1.bin','data2.bin']){
-    const r=await fetch(f+'?v=bc8066bf');if(!r.ok)throw 0;
+    const r=await fetch(f+'?v=0bbe98fa');if(!r.ok)throw 0;
     const rd=r.body.getReader();
-    for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;m.textContent='Открываем вашу открытку… '+Math.min(99,Math.round(got/6179682*100))+'%'}
+    for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;m.textContent='Открываем вашу открытку… '+Math.min(99,Math.round(got/6179893*100))+'%'}
   }
   buf=new Uint8Array(await new Blob(parts).arrayBuffer());
 }catch(e){return fail('Не получилось загрузить. Проверьте интернет.',true)}
