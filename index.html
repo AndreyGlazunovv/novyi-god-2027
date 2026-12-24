@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>С Новым годом!</title>
 <style>html,body{margin:0;height:100%;background:#14203c;color:#fdf6e8;font:20px/1.4 system-ui,sans-serif;display:flex;align-items:center;justify-content:center;text-align:center}
 #w{padding:24px}#f{font-size:56px;animation:r 6s linear infinite}@keyframes r{to{transform:rotate(1turn)}}button{font:inherit;border:0;border-radius:40px;padding:12px 30px;background:#ffc861;color:#3a2410;margin-top:14px}</style>
@@ -16,9 +16,9 @@ let buf;
 try{
   let got=0;const parts=[];
   for(const f of ['data1.bin','data2.bin']){
-    const r=await fetch(f+'?v=0bbe98fa');if(!r.ok)throw 0;
+    const r=await fetch(f+'?v=73e32697');if(!r.ok)throw 0;
     const rd=r.body.getReader();
-    for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;m.textContent='Открываем вашу открытку… '+Math.min(99,Math.round(got/6179893*100))+'%'}
+    for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;m.textContent='Открываем вашу открытку… '+Math.min(99,Math.round(got/6180717*100))+'%'}
   }
   buf=new Uint8Array(await new Blob(parts).arrayBuffer());
 }catch(e){return fail('Не получилось загрузить. Проверьте интернет.',true)}
