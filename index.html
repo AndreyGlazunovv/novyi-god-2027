@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>С Новым годом!</title>
+<style>html,body{margin:0;height:100%;background:#14203c;color:#fdf6e8;font:20px/1.4 system-ui,sans-serif;display:flex;align-items:center;justify-content:center;text-align:center}
+#w{padding:24px}#f{font-size:56px;animation:r 6s linear infinite}@keyframes r{to{transform:rotate(1turn)}}button{font:inherit;border:0;border-radius:40px;padding:12px 30px;background:#ffc861;color:#3a2410;margin-top:14px}</style>
+</head><body><div id="w"><div id="f">❄</div><p id="m">Открываем вашу открытку…</p></div>
+<script>
+(async()=>{
+const m=document.getElementById('m');
+const fail=(t,retry)=>{m.textContent=t;if(retry){const b=document.createElement('button');b.textContent='Попробовать ещё раз';b.onclick=()=>location.reload();m.after(b)}};
+const k=location.hash.slice(1);
+if(k.length!==22)return fail('Ссылка открылась не полностью. Нажмите на неё в сообщении ещё раз.');
+if(!window.crypto||!crypto.subtle)return fail('Откройте ссылку в браузере Яндекс или Chrome.');
+let buf;
+try{
+  let got=0;const parts=[];
+  for(const f of ['data1.bin','data2.bin']){
+    const r=await fetch(f+'?v=bc8066bf');if(!r.ok)throw 0;
+    const rd=r.body.getReader();
+    for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;m.textContent='Открываем вашу открытку… '+Math.min(99,Math.round(got/6179682*100))+'%'}
+  }
+  buf=new Uint8Array(await new Blob(parts).arrayBuffer());
+}catch(e){return fail('Не получилось загрузить. Проверьте интернет.',true)}
+let data;
+try{
+  const raw=Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')+'=='),c=>c.charCodeAt(0));
+  const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+  data=await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},key,buf.slice(12));
+}catch(e){return fail('Ссылка открылась не полностью. Нажмите на неё в сообщении ещё раз.')}
+const n=new DataView(data).getUint32(0),idx=JSON.parse(new TextDecoder().decode(data.slice(4,4+n)));
+const A={};let html='';
+for(const[name,off,len,type]of idx){const part=data.slice(4+n+off,4+n+off+len);
+  if(name==='page')html=new TextDecoder().decode(part);else A[name]=URL.createObjectURL(new Blob([part],{type}))}
+window.ASSET=A;
+document.open();document.write(html.replace(/__A\[([\w.]+)\]__/g,(_,x)=>A[x]));document.close();
+})();
+</script></body></html>
